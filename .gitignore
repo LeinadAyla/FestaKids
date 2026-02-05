@@ -1,0 +1,5 @@
+venv/
+*.log
+*.db
+backend/venv/
+frontend/node_modules/

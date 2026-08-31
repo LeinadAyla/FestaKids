@@ -1,0 +1,117 @@
+/* Identidade Visual Mimos da Ayla - Global Styles */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Lato', sans-serif;
+  color: #2D3748;
+  background-color: #fafafa;
+}
+
+.container-ayla {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #EDF2F7;
+  text-align: center;
+  background-color: whitesmoke;
+}
+
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+header p {
+  color: #FF69B4;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.ayla-nav {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.ayla-nav a {
+  text-decoration: none;
+  color: midnightblue;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ayla-nav a:hover {
+  color: #FF69B4;
+}
+
+main {
+  padding: 40px 20px;
+}
+
+section.page-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+section.page-title h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  color: #2D3748;
+}
+
+.tema-grid {
+  display: grid;
+  grid-template-cols: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.tema-card {
+  border: 1px solid #EDF2F7;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: white;
+  transition: transform 0.3s;
+}
+
+.tema-card:hover {
+  transform: translateY(-5px);
+}
+
+.tema-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tema-content {
+  padding: 15px;
+}
+
+footer {
+  background-color: #fff5f7;
+  padding: 15px;
+  border-top: 1px solid #EDF2F7;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.social-links a {
+  margin: 0 15px;
+  font-size: 24px;
+  color: #FF69B4;
+  text-decoration: none;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como escolher o tema da sua festa - Mimos da Ayla</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* CSS Grid Layout - Capítulo de Estrutura Avançada */
+        .blog-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Article dobro do Aside */
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Estilo Editorial: Drop Cap */
+        .article-content p:first-of-type::first-letter {
+            float: left;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            padding-right: 15px;
+            color: #FF69B4; /* HotPink Identidade */
+            font-weight: 900;
+        }
+
+        .article-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            color: #2D3748;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .article-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4A5568;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* Aside - Dicas Rápidas */
+        aside.dicas-laterais {
+            background-color: #F7FAFC;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #EDF2F7;
+            align-self: start;
+        }
+
+        aside h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1A365D;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #FF69B4;
+            padding-bottom: 10px;
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        aside li {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        aside li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade - Media Query 500px */
+        @media (max-width: 500px) {
+            .blog-main {
+                grid-template-columns: 1fr; /* Coluna única no mobile */
+            }
+            .article-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header style="background-color: whitesmoke; padding: 20px; text-align: center; border-bottom: 1px solid #EDF2F7;">
+        <img src="logo.svg" alt="Mimos da Ayla" style="width: 80px;">
+        <nav class="ayla-nav" style="justify-content: center; gap: 20px;">
+            <a href="/">Início</a>
+            <a href="/temas.html">Temas</a>
+            <a href="/portfolio.html">Portfólio</a>
+        </nav>
+    </header>
+
+    <main class="blog-main">
+        <!-- Article: Conteúdo Principal com Drop Cap -->
+        <article class="article-content">
+            <h1>Como escolher o tema da sua festa</h1>
+            
+            <p>
+                Escolher o tema da festa é o primeiro passo para transformar um simples evento em uma <strong>experiência mágica</strong>. Muitas vezes, as famílias se sentem sobrecarregadas com tantas opções vibrantes, mas o segredo reside em observar os pequenos detalhes do cotidiano da criança. O que a faz sorrir? Qual desenho ou animal desperta sua curiosidade mais genuína?
+            </p>
+
+            <p>
+                Na <em>Mimos da Ayla</em>, acreditamos que o tema deve ser um reflexo da personalidade do pequeno protagonista. Uma festa <strong>Safari</strong> pode ser ideal para aventureiros, enquanto um <strong>Jardim Encantado</strong> acolhe perfeitamente personalidades mais delicadas e observadoras.
+            </p>
+
+            <section>
+                <h2 style="font-family: 'Montserrat'; color: #2D3748; margin-top: 40px;">Considere o Espaço</h2>
+                <p>
+                    O local da festa também dita o tom. Salões amplos suportam painéis de 3 metros e estruturas de balões orgânicos imponentes. Já comemorações íntimas em casa pedem kits <em>Pocket Luxo</em>, onde cada detalhe é milimetricamente planejado para preencher o ambiente com sofisticação sem sobrecarregá-lo.
+                </p>
+            </section>
+        </article>
+
+        <!-- Aside: Dicas Rápidas -->
+        <aside class="dicas-laterais">
+            <h3>Dicas Rápidas</h3>
+            <ul>
+                <li><strong>Idade:</strong> Crianças menores de 2 anos respondem melhor a tons pastéis.</li>
+                <li><strong>Cores:</strong> Escolha uma cor dominante e duas complementares.</li>
+                <li><strong>Tendência:</strong> Temas atemporais como "Brinquedos" nunca saem de moda.</li>
+                <li><strong>Interação:</strong> Garanta que o tema tenha elementos que as crianças possam tocar.</li>
+            </ul>
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="/temas.html" style="color: #FF69B4; font-weight: bold; text-decoration: none; font-size: 0.9rem;">Ver Catálogo →</a>
+            </div>
+        </aside>
+    </main>
+
+    <footer style="text-align: center; padding: 60px 20px; border-top: 1px solid #EDF2F7; background: #fff5f7;">
+        <p style="font-size: 0.8rem; color: #718096;">© 2026 Mimos da Ayla • Artigo de Consultoria Criativa</p>
+        <div style="margin-top: 20px;">
+            <a href="/" style="color: #FF69B4; font-weight: 900; text-decoration: none; border: 2px solid #FF69B4; padding: 10px 30px; border-radius: 25px; text-transform: uppercase; font-size: 0.8rem;">Voltar ao Reino</a>
+        </div>
+    </footer>
+
+</body>
+</html>

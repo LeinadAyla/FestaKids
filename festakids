@@ -20,7 +20,7 @@ echo "✅ Backend em execução (PID: $!)"
 # 2. Iniciar Frontend
 echo "💻 [2/2] Ativando Frontend Node.js..."
 cd "$FRONTEND_DIR"
-nohup node app.js > "$BASE_DIR/frontend.log" 2>&1 &
+nohup node app.cjs > "$BASE_DIR/frontend.log" 2>&1 &
 echo "✅ Frontend em execução (PID: $!)"
 
 echo "-----------------------------------------------"

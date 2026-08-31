@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Serviços - Mimos da Ayla</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .portfolio-header {
+            background-color: #FF69B4;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .portfolio-header h1 { 
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem; 
+            font-weight: 900; 
+            margin: 0; 
+            color: white;
+            letter-spacing: -2px;
+        }
+
+        .portfolio-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            padding: 60px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            flex: 1 1 280px;
+            max-width: 380px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #EDF2F7;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(255, 105, 180, 0.25);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 4px solid #FCE7F3;
+        }
+
+        .service-content {
+            padding: 30px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .service-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #2D3748;
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            font-family: 'Lato', sans-serif;
+            color: #718096;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        footer.portfolio-footer {
+            background-color: #FFF5F7;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid #EDF2F7;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="portfolio-header">
+        <h1>Nosso Portfólio</h1>
+        <p style="font-weight: bold; text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; margin-top: 15px; opacity: 0.9;">A Excelência da Mimos da Ayla</p>
+    </header>
+
+    <main>
+        <div class="portfolio-container">
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1533281836024-187e458f90c7?w=600" alt="Kit Pocket">
+                <div class="service-content">
+                    <h2>Kit Pocket Luxo</h2>
+                    <p>A solução ideal para comemorações afetivas. Compacto em tamanho, gigante em detalhes e sofisticação.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600" alt="Festa Master">
+                <div class="service-content">
+                    <h2>Grandes Celebrações</h2>
+                    <p>Transformamos grandes espaços em cenários imersivos com painéis sublimados e estruturas monumentais.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600" alt="Mimos">
+                <div class="service-content">
+                    <h2>Papelaria de Luxo</h2>
+                    <p>Mimos personalizados com acabamento em hot-stamping, rendas e pedrarias que são verdadeiras joias.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=600" alt="Cantinho Lúdico">
+                <div class="service-content">
+                    <h2>Espaços Kids</h2>
+                    <p>Criação de ambientes de entretenimento infantil para eventos que prezam pelo conforto dos pequenos.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1517263904808-5dc91e3e7044?w=600" alt="Consultoria">
+                <div class="service-content">
+                    <h2>Design de Temas</h2>
+                    <p>Consultoria exclusiva para criação de temas inéditos, unindo sua história ao nosso olhar criativo.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600" alt="Locação">
+                <div class="service-content">
+                    <h2>Acervo Premium</h2>
+                    <p>Locação de louças, suportes e personagens exclusivos para decoradores e mamães festeiras.</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="portfolio-footer">
+        <a href="/" style="font-family: 'Montserrat'; color: #FF69B4; font-weight: 900; text-decoration: none; border: 3px solid #FF69B4; padding: 18px 50px; border-radius: 50px; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s; display: inline-block;">
+            Voltar para a Home
+        </a>
+        <p style="margin-top: 40px; color: #718096; font-size: 0.8rem; font-weight: bold;">© 2026 Mimos da Ayla • Qualidade em cada detalhe</p>
+    </footer>
+
+</body>
+</html>

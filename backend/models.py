@@ -14,8 +14,8 @@ class Prestador(db.Model):
 
 class Festa(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    data = db.Column(db.Date, nullable=False)
-    tema = db.Column(db.String(100), nullable=False)
+    data = db.Column(db.Date, nullable=False, index=True)
+    tema = db.Column(db.String(100), nullable=False, index=True)
     prestador_id = db.Column(db.Integer, db.ForeignKey('prestador.id'), nullable=False)
     prestador = db.relationship('Prestador', backref=db.backref('festas', lazy=True))
 

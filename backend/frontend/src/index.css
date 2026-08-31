@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-pink: #FF69B4;
+    --text-slate: #2D3748;
+    --card-border: #EDF2F7;
+    --bg-smoke: whitesmoke;
+  }
+
+  body {
+    @apply font-['Lato'] antialiased;
+    background-color: #fafafa;
+    color: var(--text-slate);
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Montserrat'] font-bold;
+    color: var(--text-slate);
+  }
+}
+
+.text-brand { color: var(--brand-pink); }
+.bg-brand { background-color: var(--brand-pink); }
+.border-card { border: 1px solid var(--card-border); }
+.bg-header { background-color: var(--bg-smoke); }

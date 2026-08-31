@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Mágica - Mimos da Ayla</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background-color: white;
+            font-family: 'Lato', sans-serif;
+            color: #FF69B4;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #FFF5F7;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: -2px;
+            color: #2D3748;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 40px 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .thumbnail-card {
+            flex: 1 1 280px;
+            max-width: 380px;
+            height: 300px;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background-color: #f8fafc;
+        }
+
+        .thumbnail-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+        }
+
+        .thumbnail-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Lightbox Overlay */
+        #lightbox-overlay {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #lightbox-image {
+            max-width: 85%;
+            max-height: 85%;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        #lightbox-overlay:hover #lightbox-image {
+            transform: scale(1);
+        }
+
+        .close-hint {
+            position: absolute;
+            bottom: 40px;
+            color: white;
+            font-family: 'Montserrat';
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Galeria Mágica</h1>
+        <p style="color: #718096; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-top: 15px;">Clique para expandir o sonho</p>
+    </header>
+
+    <main class="gallery-container">
+        <!-- Miniaturas mapeadas conforme regra do sufixo -thumbnail -->
+        <div class="thumbnail-card" onclick="openLightbox('astronauta')">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400" alt="Astronauta">
+        </div>
+        <div class="thumbnail-card" onclick="openLightbox('doces')">
+            <img src="https://images.unsplash.com/photo-1533910534207-90f31029a78e?w=400" alt="Doces">
+        </div>
+        <div class="thumbnail-card" onclick="openLightbox('herois')">
+            <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=400" alt="Heróis">
+        </div>
+        <div class="thumbnail-card" onclick="openLightbox('pirata')">
+            <img src="https://images.unsplash.com/photo-1514533212735-5df27d970db0?w=400" alt="Pirata">
+        </div>
+        <div class="thumbnail-card" onclick="openLightbox('princesas')">
+            <img src="https://images.unsplash.com/photo-1530101128230-d7c51c4a15a2?w=400" alt="Princesas">
+        </div>
+        <div class="thumbnail-card" onclick="openLightbox('safari')">
+            <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=400" alt="Safari">
+        </div>
+    </main>
+
+    <div id="lightbox-overlay" onclick="closeLightbox()">
+        <img id="lightbox-image" src="" alt="Visualização Master">
+        <div class="close-hint">Clique em qualquer lugar para voltar</div>
+    </div>
+
+    <script>
+        const overlay = document.getElementById('lightbox-overlay');
+        const lightboxImg = document.getElementById('lightbox-image');
+
+        function openLightbox(temaBase) {
+            // Lógica: Se clicou em tema01-thumbnail, carrega tema01.jpg
+            // Aqui simulamos com imagens de alta qualidade do Unsplash para o efeito visual
+            const imagesMap = {
+                'astronauta': 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200',
+                'doces': 'https://images.unsplash.com/photo-1533910534207-90f31029a78e?w=1200',
+                'herois': 'https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=1200',
+                'pirata': 'https://images.unsplash.com/photo-1514533212735-5df27d970db0?w=1200',
+                'princesas': 'https://images.unsplash.com/photo-1530101128230-d7c51c4a15a2?w=1200',
+                'safari': 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=1200'
+            };
+
+            lightboxImg.src = imagesMap[temaBase];
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            overlay.style.display = 'none';
+            lightboxImg.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+    <footer style="text-align: center; padding: 80px 20px;">
+        <a href="/" style="font-family: 'Montserrat'; color: #FF69B4; font-weight: 800; text-decoration: none; border: 3px solid #FF69B4; padding: 15px 40px; border-radius: 50px; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s;">
+            Voltar para a Home
+        </a>
+    </footer>
+</body>
+</html>

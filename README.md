@@ -1,96 +1,51 @@
 # FestaKids - Sistema de Gestão de Festas
 
-Este é um projeto Full Stack para gestão de festas infantis, com um backend em Flask (Python) e um frontend em Node.js (Express).
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/flask-2.0-lightgrey?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![React](https://img.shields.io/badge/react-18.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/typescript-5.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/node.js-%3E%3D18-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TailwindCSS](https://img.shields.io/badge/tailwindcss-3.0-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Bash](https://img.shields.io/badge/bash-%E2%89%A54-4EAA25?logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![OpenWeather](https://img.shields.io/badge/openweather-API-orange?logo=openweathermap&logoColor=white)](https://openweathermap.org/)
 
-## Visão Geral da Arquitetura
+Este é um projeto **Full Stack moderno** para gestão de festas infantis, contando com uma API RESTful em **Flask (Python)** e uma interface reativa em **React + TypeScript + TailwindCSS (Vite)**.
 
--   `FestaKids/`: Diretório raiz do projeto.
-    -   `backend/`: Contém a API RESTful em Flask, responsável pela lógica de negócio e persistência de dados.
-    -   `frontend/`: Contém o servidor Node.js que serve a interface do usuário e atua como um proxy para o backend.
-    -   `database/`: Onde o arquivo do banco de dados (`festakids.db`) é criado e armazenado automaticamente.
+## 📐 Visão Geral da Arquitetura
 
-## Pré-requisitos
+- `FestaKids/`: Diretório raiz do projeto.
+- `backend/`: API RESTful em Flask responsável pela autenticação (JWT), regras de negócio e persistência de dados.
+- `frontend/`: Aplicação Single Page (SPA) moderna em React com TypeScript, controle de tema Clean/Dark, suporte a WhatsApp Web e integração com previsão do tempo.
+- `database/`: Diretório para armazenamento local do banco de dados SQLite (`festakids.db`).
 
-Antes de começar, garanta que você tenha os seguintes softwares instalados:
--   Python 3.8+
--   Node.js 14+
--   npm (geralmente instalado com o Node.js)
+## 📋 Pré-requisitos
 
-## Como Executar o Projeto
+Antes de começar, garanta que você tenha os seguintes softwares instalados em seu sistema:
 
-Para rodar o projeto, você precisará de **dois terminais abertos simultaneamente**: um para o backend e outro para o frontend.
+- **Python 3.8+**
+- **Node.js 18+**
+- **npm** (incluso com o Node.js)
 
----
+## ⚡ Como Executar o Projeto
+
+Para rodar a aplicação localmente, você precisará de dois terminais abertos simultaneamente.
 
 ### 1. Backend (Flask API)
 
 **Terminal 1:**
 
-1.  **Navegue até a pasta do backend:**
-    ```bash
-    cd FestaKids/backend
-    ```
+```bash
+# Navegue até a pasta do backend
+cd backend
 
-2.  **Ative o ambiente virtual:**
-    -   No Linux ou macOS:
-        ```bash
-        source venv/bin/activate
-        ```
-    -   No Windows:
-        ```bash
-        .\venv\Scripts\activate
-        ```
+# Ative o ambiente virtual
+# Linux/macOS:
+source venv/bin/activate
+# Windows:
+.\venv\Scripts\activate
 
-3.  **Instale as dependências do Python:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+# Instale as dependências
+pip install -r requirements.txt
 
-4.  **Inicie o servidor backend:**
-    ```bash
-    python app.py
-    ```
-
-O servidor Flask será iniciado na porta `5000`. O banco de dados e os dados iniciais serão criados automaticamente na primeira execução.
-
----
-
-### 2. Frontend (Servidor Node.js)
-
-**Terminal 2:**
-
-1.  **Navegue até a pasta do frontend:**
-    ```bash
-    cd FestaKids/frontend
-    ```
-
-2.  **Instale as dependências do Node.js:**
-    ```bash
-    npm install
-    ```
-
-3.  **Inicie o servidor frontend:**
-    ```bash
-    node app.js
-    ```
-
-O servidor Node.js será iniciado na porta `3000`.
-
----
-
-## Utilização
-
-Após iniciar ambos os servidores, abra seu navegador e acesse a interface do usuário através do seguinte endereço:
-
-**`http://localhost:3000`**
-
-Você poderá ver a lista de prestadores, agendar festas com temas dinâmicos baseados no dia da semana e ver a lista de festas já agendadas.
-
----
-
-## Funcionalidades de Localização
-
-Como um diferencial, o sistema agora inclui uma saudação inteligente que personaliza a experiência do usuário com base no horário local de Manaus (Amazonas).
-
--   **Detecção de Fuso Horário (GMT-4):** O frontend calcula o horário atual ajustado para o fuso UTC-4, garantindo que a saudação seja consistente para todos os usuários, independentemente de sua localização.
--   **Saudação Dinâmica:** A mensagem de boas-vindas no topo da página muda automaticamente para "Bom dia", "Boa tarde" ou "Boa noite" de acordo com o período do dia em Manaus.
+# Inicie a API Flask
+python app.py

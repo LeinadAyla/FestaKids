@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Send, 
@@ -26,7 +26,7 @@ const Orcamento = () => {
   const handleWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
     const msg = encodeURIComponent(
-      `SOLICITAÇÃO DE PROJETO - MIMOS DA AYLA\n\n` +
+      `SOLICITAÃ‡ÃƒO DE PROJETO - MIMOS DA AYLA\n\n` +
       `- Cliente: ${formData.nome}\n` +
       `- Data do Evento: ${formData.data}\n` +
       `- Estilo: ${formData.tipo}\n` +
@@ -55,7 +55,7 @@ const Orcamento = () => {
               Comece o seu <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Grande Sonho</span>
             </h1>
             <p className="text-slate-400 text-lg leading-relaxed">
-              Arlane Aguiar utiliza sua experiência de 16 anos para transformar cada detalhe em uma memória inesquecível. Preencha os dados e receba uma consultoria criativa exclusiva.
+              Arlane Aguiar utiliza sua experiÃªncia de 16 anos para transformar cada detalhe em uma memÃ³ria inesquecÃ­vel. Preencha os dados e receba uma consultoria criativa exclusiva.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ const Orcamento = () => {
               </div>
               <div>
                 <h4 className="text-white font-bold">Pocket Luxo</h4>
-                <p className="text-slate-500 text-sm">Festas intimistas com sofisticação máxima.</p>
+                <p className="text-slate-500 text-sm">Festas intimistas com sofisticaÃ§Ã£o mÃ¡xima.</p>
               </div>
             </div>
             <div className="flex items-center gap-4 p-6 bg-white/5 rounded-[2rem] border border-white/10">
@@ -75,7 +75,7 @@ const Orcamento = () => {
               </div>
               <div>
                 <h4 className="text-white font-bold">Eventos Amplos</h4>
-                <p className="text-slate-500 text-sm">Grandes cenários e logística completa.</p>
+                <p className="text-slate-500 text-sm">Grandes cenÃ¡rios e logÃ­stica completa.</p>
               </div>
             </div>
           </div>
@@ -93,7 +93,7 @@ const Orcamento = () => {
           </div>
         </motion.div>
 
-        {/* Lado Direito: Formulário Premium */}
+        {/* Lado Direito: FormulÃ¡rio Premium */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -152,7 +152,7 @@ const Orcamento = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-2">Tema de Preferência</label>
+                <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-2">Tema de PreferÃªncia</label>
                 <div className="relative">
                   <Sparkles className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-600" />
                   <input 
@@ -181,13 +181,13 @@ const Orcamento = () => {
                 type="submit"
                 className="w-full py-5 bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-pink-900/40 transition-all transform active:scale-95 flex items-center justify-center gap-3 group"
               >
-                Enviar Orçamento para Arlane <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                Enviar OrÃ§amento para Arlane <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </button>
             </form>
 
             {/* Painel Administrativo Discreto (Apenas para a Arlane) */}
             <div className="mt-12 pt-8 border-t border-white/5 flex flex-col items-center">
-              <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.3em] mb-4 text-center">Espaço do Profissional</p>
+              <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.3em] mb-4 text-center">EspaÃ§o do Profissional</p>
               <a 
                 href="https://invoicehome.com/?locale=pt" 
                 target="_blank" 
@@ -205,3 +205,4 @@ const Orcamento = () => {
 };
 
 export default Orcamento;
+

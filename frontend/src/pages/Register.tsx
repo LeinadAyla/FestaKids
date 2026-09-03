@@ -19,14 +19,14 @@ export const Register: React.FC = () => {
     setLoading(true);
 
     try {
-      await axios.post('http://localhost:8080/api/auth/register', {
+      await axios.post('http://127.0.0.1:5000/api/auth/register', {
         email,
         password,
         tenant_name: tenantName
       });
 
       // Auto login após registro bem sucedido
-      const loginResponse = await axios.post('http://localhost:8080/api/auth/login', {
+      const loginResponse = await axios.post('http://127.0.0.1:5000/api/auth/login', {
         email,
         password
       });

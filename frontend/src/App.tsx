@@ -12,7 +12,7 @@ import Galeria from './pages/Galeria';
 import Artigo from './pages/Artigo';
 import JardimEncantado from './pages/JardimEncantado';
 import Orcamento from './pages/Orcamento';
-import { Login } from './pages/Login';
+import Login from './pages/Login';
 import { Register } from './pages/Register';
 
 const AnimatedRoutes = () => {

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Award, Heart, ShieldCheck, Instagram, Facebook, Mail, ArrowRight, GraduationCap } from 'lucide-react';
 
@@ -46,10 +46,13 @@ const Sobre = () => {
         >
           <div className="aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl relative">
             <img 
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800" 
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
               alt="Arlane Aguiar da Silva"
               loading="lazy"
               decoding="async"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80';
+              }}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />

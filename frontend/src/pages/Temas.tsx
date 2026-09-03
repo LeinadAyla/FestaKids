@@ -6,18 +6,25 @@ import { Sparkles, Crown, Zap, Leaf, Skull, Rocket, Lollipop, ArrowRight, X, Pla
 import princesasImg from '../assets/images/temas/princesas.jpg';
 import heroisImg from '../assets/images/temas/herois.jpg';
 import safariImg from '../assets/images/temas/safari.jpg';
-import pirataImg from '../assets/images/temas/pirata.jpg';
-import astronautaImg from '../assets/images/temas/astronauta.jpg';
-import docesImg from '../assets/images/temas/doces.jpg';
 
-const THEME_DETAILS = [
+interface TemaItem {
+  id?: string;
+  name: string;
+  description: string;
+  icon: React.ReactNode;
+  color: string;
+  video: string;
+  videoId?: string;
+}
+
+const THEME_DETAILS: TemaItem[] = [
   { 
     id: 'princesas', 
     name: 'Reino Encantado', 
     description: 'Um mundo de castelos, coroas e magia para pequenas realezas.',
     icon: <Crown className="w-6 h-6" />, 
     color: 'from-pink-500 to-rose-500', 
-    image: princesasImg,
+    video: princesasImg,
     videoId: 'g6OeKTckuVc'
   },
   { 
@@ -26,7 +33,7 @@ const THEME_DETAILS = [
     description: 'Ação e aventura com os defensores da justiça preferidos.',
     icon: <Zap className="w-6 h-6" />, 
     color: 'from-blue-500 to-cyan-500', 
-    image: heroisImg,
+    video: heroisImg,
     videoId: '08M5kWSwwL4'
     },
   { 
@@ -35,34 +42,34 @@ const THEME_DETAILS = [
     description: 'Uma jornada selvagem pela natureza com os animais mais fofos.',
     icon: <Leaf className="w-6 h-6" />, 
     color: 'from-green-500 to-emerald-500', 
-    image: safariImg,
+    video: safariImg,
     videoId: '2BY9mLc4Fu8'
   },
   { 
-    id: 'pirata', 
+    id: 'tesouro',
     name: 'Ilha do Tesouro', 
     description: 'Navegue pelos sete mares em busca de aventuras e ouro.',
     icon: <Skull className="w-6 h-6" />, 
     color: 'from-slate-500 to-slate-700', 
-    image: pirataImg,
+    video: heroisImg,
     videoId: 'o5pog0uVNKg'
   },
   { 
-    id: 'astronauta', 
+    id: 'espacial',
     name: 'Odisseia Espacial', 
     description: 'Rumo ao infinito com estrelas, planetas e naves espaciais.',
     icon: <Rocket className="w-6 h-6" />, 
     color: 'from-indigo-500 to-purple-500', 
-    image: astronautaImg,
+    video: princesasImg,
     videoId: 'TgDg3al5dj4'
   },
   { 
-    id: 'doces', 
+    id: 'doces',
     name: 'Fábrica de Doces', 
     description: 'Um universo açucarado cheio de cores, confeitos e alegria.',
     icon: <Lollipop className="w-6 h-6" />, 
     color: 'from-yellow-400 to-orange-500', 
-    image: docesImg,
+    video: safariImg,
     videoId: 'tNjQDuUow7Y'
   },
 ];
@@ -100,13 +107,10 @@ const Temas = () => {
           >
             {/* Image Container */}
             <div className="relative h-72 overflow-hidden">
-              <img 
-                src={theme.image} 
-                alt={theme.name} 
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
+              <video autoPlay loop muted playsInline className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <source src={theme.video} type="video/mp4" />
+                Seu navegador não suporta vídeos.
+              </video>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
               
               {/* Play Overlay */}

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Calendar, User, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -38,10 +38,10 @@ const Artigo = () => {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-        {/* Conteúdo Principal */}
+        {/* ConteÃºdo Principal */}
         <article className="lg:col-span-2 space-y-8 text-slate-300 text-lg leading-relaxed">
           <p className="first-letter:text-7xl first-letter:font-black first-letter:text-pink-500 first-letter:mr-3 first-letter:float-left">
-            Escolher o tema da festa é o primeiro passo para transformar um simples evento em uma <strong>experiência mágica</strong>. Muitas vezes, as famílias se sentem sobrecarregadas com tantas opções vibrantes, mas o segredo reside em observar os pequenos detalhes do cotidiano da criança. O que a faz sorrir? Qual desenho ou animal desperta sua curiosidade mais genuína?
+            Escolher o tema da festa Ã© o primeiro passo para transformar um simples evento em uma <strong>experiÃªncia mÃ¡gica</strong>. Muitas vezes, as famÃ­lias se sentem sobrecarregadas com tantas opÃ§Ãµes vibrantes, mas o segredo reside em observar os pequenos detalhes do cotidiano da crianÃ§a. O que a faz sorrir? Qual desenho ou animal desperta sua curiosidade mais genuÃ­na?
           </p>
 
           <p>
@@ -49,20 +49,20 @@ const Artigo = () => {
           </p>
 
           <div className="p-8 bg-white/5 rounded-[2rem] border-l-4 border-pink-600 italic text-slate-400">
-            "A decoração não é apenas sobre estética, é sobre criar um cenário onde a criança se sinta a protagonista de sua própria história."
+            "A decoraÃ§Ã£o nÃ£o Ã© apenas sobre estÃ©tica, Ã© sobre criar um cenÃ¡rio onde a crianÃ§a se sinta a protagonista de sua prÃ³pria histÃ³ria."
           </div>
 
           <section className="space-y-4">
-            <h2 className="text-2xl font-bold text-white mt-12">Considere o Espaço</h2>
+            <h2 className="text-2xl font-bold text-white mt-12">Considere o EspaÃ§o</h2>
             <p>
-              O local da festa também dita o tom. Salões amplos suportam painéis de 3 metros e estruturas de balões orgânicos imponentes. Já comemorações íntimas em casa pedem kits <em>Pocket Luxo</em>, onde cada detalhe é milimetricamente planejado para preencher o ambiente com sofisticação sem sobrecarregá-lo.
+              O local da festa tambÃ©m dita o tom. SalÃµes amplos suportam painÃ©is de 3 metros e estruturas de balÃµes orgÃ¢nicos imponentes. JÃ¡ comemoraÃ§Ãµes Ã­ntimas em casa pedem kits <em>Pocket Luxo</em>, onde cada detalhe Ã© milimetricamente planejado para preencher o ambiente com sofisticaÃ§Ã£o sem sobrecarregÃ¡-lo.
             </p>
           </section>
 
           <section className="space-y-4">
             <h2 className="text-2xl font-bold text-white mt-12">A Harmonia das Cores</h2>
             <p>
-              Crianças menores de 2 anos respondem melhor a tons pastéis e contrastes suaves. À medida que crescem, paletas mais vibrantes e temas com maior carga de detalhes visuais tornam-se o centro das atenções, estimulando a interação e a descoberta.
+              CrianÃ§as menores de 2 anos respondem melhor a tons pastÃ©is e contrastes suaves. Ã€ medida que crescem, paletas mais vibrantes e temas com maior carga de detalhes visuais tornam-se o centro das atenÃ§Ãµes, estimulando a interaÃ§Ã£o e a descoberta.
             </p>
           </section>
         </article>
@@ -71,14 +71,14 @@ const Artigo = () => {
         <aside className="space-y-8">
           <div className="p-8 bg-slate-900/50 rounded-[2.5rem] border border-white/10 sticky top-32">
             <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-pink-500" /> Dicas Rápidas
+              <CheckCircle2 className="w-5 h-5 text-pink-500" /> Dicas RÃ¡pidas
             </h3>
             <ul className="space-y-6">
               {[
-                { title: 'Idade', desc: 'Tons pastéis para os menores, neon para os maiores.' },
+                { title: 'Idade', desc: 'Tons pastÃ©is para os menores, neon para os maiores.' },
                 { title: 'Cores', desc: 'Escolha uma cor dominante e duas complementares.' },
-                { title: 'Tendência', desc: 'Temas atemporais como "Brinquedos" nunca saem de moda.' },
-                { title: 'Interação', desc: 'Elementos que as crianças possam tocar e brincar.' },
+                { title: 'TendÃªncia', desc: 'Temas atemporais como "Brinquedos" nunca saem de moda.' },
+                { title: 'InteraÃ§Ã£o', desc: 'Elementos que as crianÃ§as possam tocar e brincar.' },
               ].map((item, i) => (
                 <li key={i} className="group">
                   <h4 className="text-pink-500 font-bold text-xs uppercase tracking-widest mb-1">{item.title}</h4>
@@ -98,3 +98,4 @@ const Artigo = () => {
 };
 
 export default Artigo;
+

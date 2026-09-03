@@ -1,147 +1,184 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, Maximize2, X, Filter } from 'lucide-react';
+﻿import React, { useState } from 'react';
+import { Sparkles, Filter, ExternalLink, X, ZoomIn } from 'lucide-react';
 
-// Reutilizando imagens para exemplo, em um cenário real seriam fotos de eventos reais
-import princesasImg from '../assets/images/temas/princesas.jpg';
-import heroisImg from '../assets/images/temas/herois.jpg';
-import safariImg from '../assets/images/temas/safari.jpg';
-import pirataImg from '../assets/images/temas/pirata.jpg';
-import astronautaImg from '../assets/images/temas/astronauta.jpg';
-import docesImg from '../assets/images/temas/doces.jpg';
+interface FotoGaleria {
+  id: string;
+  titulo: string;
+  categoria: 'Luxo' | 'Aventura' | 'Natureza' | 'Espaço' | 'Colorido';
+  imageUrl: string;
+  instagramUrl: string;
+  descricao: string;
+}
 
-const PHOTOS = [
-  { id: 1, src: princesasImg, category: 'Luxo', title: 'Castelo Real' },
-  { id: 2, src: heroisImg, category: 'Aventura', title: 'QG Radical' },
-  { id: 3, src: safariImg, category: 'Natureza', title: 'Selva Mágica' },
-  { id: 4, src: pirataImg, category: 'Aventura', title: 'Navio Fantasma' },
-  { id: 5, src: astronautaImg, category: 'Espaço', title: 'Base Lunar' },
-  { id: 6, src: docesImg, category: 'Colorido', title: 'Reino Doce' },
-  { id: 7, src: safariImg, category: 'Natureza', title: 'Eco Festa' },
-  { id: 8, src: princesasImg, category: 'Luxo', title: 'Chá das Princesas' },
+const FOTOS_GALERIA: FotoGaleria[] = [
+  {
+    id: '1',
+    titulo: 'Expedição Safari Premium',
+    categoria: 'Aventura',
+    imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Cenografia completa com painel 3D e animais em tamanho real.'
+  },
+  {
+    id: '2',
+    titulo: 'Reino Encantado Rosa',
+    categoria: 'Luxo',
+    imageUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Decoração luxuosa com iluminação cenográfica e mesa de doces.'
+  },
+  {
+    id: '3',
+    titulo: 'Jardim das Borboletas',
+    categoria: 'Natureza',
+    imageUrl: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Arranjos florais orgânicos e detalhes em tons pastéis.'
+  },
+  {
+    id: '4',
+    titulo: 'Astronauta no Espaço',
+    categoria: 'Espaço',
+    imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Painel neon e balões desconstruídos representando galáxias.'
+  },
+  {
+    id: '5',
+    titulo: 'Aquarela de Cores',
+    categoria: 'Colorido',
+    imageUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Muitas cores vibrantes para uma festa alegre e inesquecível.'
+  },
+  {
+    id: '6',
+    titulo: 'QG dos Super-Heróis',
+    categoria: 'Aventura',
+    imageUrl: 'https://images.unsplash.com/photo-1568832359672-e36cf5d74f54?auto=format&fit=crop&w=800&q=80',
+    instagramUrl: 'https://www.instagram.com/mimosdaayla._/',
+    descricao: 'Estrutura imponente com leds e tótens dos heróis favoritos.'
+  }
 ];
 
-const Galeria = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [filter, setFilter] = useState('Todos');
+const CATEGORIAS = ['Todos', 'Luxo', 'Aventura', 'Natureza', 'Espaço', 'Colorido'];
 
-  const categories = ['Todos', 'Luxo', 'Aventura', 'Natureza', 'Espaço', 'Colorido'];
-  const filteredPhotos = filter === 'Todos' ? PHOTOS : PHOTOS.filter(p => p.category === filter);
+export default function Galeria() {
+  const [categoriaAtiva, setCategoriaAtiva] = useState<string>('Todos');
+  const [fotoExpandida, setFotoExpandida] = useState<FotoGaleria | null>(null);
+
+  const fotosFiltradas = categoriaAtiva === 'Todos'
+    ? FOTOS_GALERIA
+    : FOTOS_GALERIA.filter(f => f.categoria === categoriaAtiva);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-20">
-      <header className="mb-16 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-500 text-xs font-bold uppercase tracking-widest mb-6"
-        >
-          <Sparkles className="w-4 h-4" /> Portfólio Visual
-        </motion.div>
-        <h1 className="text-5xl md:text-7xl font-black text-white mb-6 italic">
-          Galeria de <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-500">Sonhos</span>
-        </h1>
-        <p className="text-slate-400 text-lg max-w-2xl mx-auto font-medium">
-          Mergulhe na nossa coleção de eventos reais e inspire-se para a sua próxima grande celebração.
-        </p>
-      </header>
+    <div className="min-h-screen bg-slate-950 text-white p-4 md:p-8">
+      <section className="max-w-7xl mx-auto py-8">
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-semibold tracking-wider uppercase border border-pink-500/20 mb-3">
+            <Sparkles className="w-3.5 h-3.5" /> Portfólio Visual
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-white via-slate-200 to-pink-500 bg-clip-text text-transparent">
+            Galeria de Sonhos
+          </h1>
+          <p className="text-slate-400 mt-3 max-w-2xl mx-auto text-base md:text-lg">
+            Mergulhe na nossa coleção de eventos reais e inspire-se com as produções exclusivas do Instagram <strong className="text-pink-400">@mimosdaayla._</strong>
+          </p>
+        </div>
 
-      {/* Filtros */}
-      <div className="flex flex-wrap justify-center gap-3 mb-16">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${
-              filter === cat 
-                ? 'bg-pink-600 border-pink-500 text-white shadow-lg shadow-pink-900/20' 
-                : 'bg-white/5 border-white/10 text-slate-400 hover:border-white/20'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Grade Masonry-like */}
-      <motion.div 
-        layout
-        className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6"
-      >
-        <AnimatePresence>
-          {filteredPhotos.map((photo) => (
-            <motion.div
-              key={photo.id}
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3 }}
-              className="relative group cursor-pointer overflow-hidden rounded-[2rem] border border-white/5"
-              onClick={() => setSelectedImage(photo.src)}
+        {/* Filtros */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+          {CATEGORIAS.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setCategoriaAtiva(cat)}
+              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+                categoriaAtiva === cat
+                  ? 'bg-pink-600 text-white shadow-lg shadow-pink-600/30 scale-105'
+                  : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+              }`}
             >
-              <img 
-                src={photo.src} 
-                alt={photo.title} 
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center p-6 text-center">
-                <div className="w-12 h-12 bg-pink-600 rounded-full flex items-center justify-center text-white mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform">
-                  <Maximize2 className="w-6 h-6" />
-                </div>
-                <h4 className="text-white font-bold text-lg mb-1">{photo.title}</h4>
-                <p className="text-pink-400 text-xs font-black uppercase tracking-widest">{photo.category}</p>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-20"
-            onClick={() => setSelectedImage(null)}
-          >
-            <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
-              <X className="w-10 h-10" />
+              {cat}
             </button>
-            <motion.img 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              src={selectedImage} 
-              className="max-w-full max-h-full rounded-3xl shadow-2xl border border-white/10"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+          ))}
+        </div>
 
-      {/* Footer Info */}
-      <div className="mt-32 text-center p-12 bg-white/5 rounded-[3rem] border border-white/10">
-        <Sparkles className="w-10 h-10 text-pink-500 mx-auto mb-6" />
-        <h2 className="text-3xl font-bold text-white mb-4">Pronto para criar sua própria galeria?</h2>
-        <p className="text-slate-400 max-w-lg mx-auto mb-10">
-          Deixe-nos cuidar de todos os detalhes visuais para que sua única preocupação seja aproveitar o momento.
-        </p>
-        <Link 
-          to="/orcamento" 
-          className="inline-flex px-10 py-4 bg-pink-600 hover:bg-pink-700 text-white rounded-2xl font-black text-lg shadow-xl shadow-pink-900/20 transition-all"
-        >
-          Começar Projeto
-        </Link>
-      </div>
+        {/* Grid de Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {fotosFiltradas.map((foto) => (
+            <div
+              key={foto.id}
+              className="group bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl hover:border-pink-500/50 transition-all duration-300 flex flex-col"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-slate-950">
+                <img
+                  src={foto.imageUrl}
+                  alt={foto.titulo}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                
+                <span className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md text-pink-400 border border-pink-500/30 text-xs font-bold px-3 py-1 rounded-full">
+                  {foto.categoria}
+                </span>
+
+                <button
+                  onClick={() => setFotoExpandida(foto)}
+                  className="absolute top-3 right-3 bg-slate-900/80 hover:bg-pink-600 text-white p-2 rounded-full backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-110"
+                  title="Expandir Foto"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-white mb-1 group-hover:text-pink-400 transition-colors">
+                    {foto.titulo}
+                  </h3>
+                  <p className="text-xs text-slate-400 line-clamp-2 mb-4">
+                    {foto.descricao}
+                  </p>
+                </div>
+
+                <a
+                  href={foto.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between w-full bg-slate-950 hover:bg-pink-600/20 border border-slate-800 hover:border-pink-500/40 text-xs font-semibold text-slate-300 hover:text-pink-300 px-3.5 py-2.5 rounded-xl transition-all duration-300"
+                >
+                  <span>Ver no Instagram</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Modal Zoom */}
+      {fotoExpandida && (
+        <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="relative max-w-3xl w-full bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+            <button
+              onClick={() => setFotoExpandida(null)}
+              className="absolute top-4 right-4 bg-slate-950/80 text-white p-2 rounded-full hover:bg-pink-600 transition-colors z-10"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={fotoExpandida.imageUrl}
+              alt={fotoExpandida.titulo}
+              className="w-full max-h-[70vh] object-cover"
+            />
+            <div className="p-6 bg-slate-900">
+              <span className="text-xs font-bold text-pink-400 uppercase tracking-wider">{fotoExpandida.categoria}</span>
+              <h3 className="text-2xl font-bold text-white mt-1">{fotoExpandida.titulo}</h3>
+              <p className="text-slate-400 text-sm mt-2">{fotoExpandida.descricao}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
-};
-
-export default Galeria;
+}
